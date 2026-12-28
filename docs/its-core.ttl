@@ -26,7 +26,7 @@ PREFIX schema: <https://schema.org/>
     #Provenance metadata
     dcterms:creator                "Kenneth Vaughn";
     dcterms:created                "Draft";
-    dcterms:modified               "2026-12-03"^^xsd:date ;
+    dcterms:modified               "2026-07-27"^^xsd:date ;
     owl:versionInfo                "0.0.3-alpha.5" ;
     owl:versionIRI                 <https://w3id.org/itsdata/core/v1/0.0.3-alpha.5> ;
     owl:priorVersion               <https://w3id.org/itsdata/core/v1/0.0.3-alpha.4> ;
