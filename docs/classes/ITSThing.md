@@ -4,6 +4,8 @@
 
 A class to organize all classes defined in all recognized ITS Ontologies.
 
+**IRI**: `https://w3id.org/itsdata/core/v1/ITSThing`
+
 
 ## Diagram
 
@@ -58,6 +60,10 @@ A class to organize all classes defined in all recognized ITS Ontologies.
 | [Direction](Direction.md) | The orientation of a line or movement. |
 | [Direction Code](DirectionCode.md) | A code representing orientation of a line or movement. |
 | [Direction Code](DirectionCode.md) | A code representing orientation of a line or movement. |
+| [Level Of Trust Code](LevelOfTrustCode.md) | A code representing the level of trust in an object. |
+| [Level Of Trust Code](LevelOfTrustCode.md) | A code representing the level of trust in an object. |
 | [Official Thing](OfficialThing.md) | An item that is officially issued by an Agent. |
+| [Owl Specification](OWLSpecification.md) | A specification of a concept using the Web Ontology Language (OWL) along with associated metadata. The specification should include both the natural language definition and the semantic OWL definition. |
+| [Trusted Thing](TrustedThing.md) | A thing that is trusted based on a level of trust code. |
 | [Versioned Thing](VersionedThing.md) | An identifiable version of a managed object. |
 

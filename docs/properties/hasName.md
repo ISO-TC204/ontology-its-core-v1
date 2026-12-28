@@ -2,7 +2,27 @@
 
 # hasName
 
-A human-readable name for the code list.
+A human-readable name for the OfficialThing.
+
+**IRI**: `https://w3id.org/itsdata/core/v1/hasName`
+
+## Domain includes
+
+| Class |
+|-------|
+| [OfficialThing](../classes/OfficialThing.md) |
+
+## Range includes
+
+| Class |
+|-------|
+| [rdf:langString](https://w3id.org/citydata/imported/rdf/langString) |
+
+## Superordinate property
+
+| Property |
+|-------|
+| [ITSDataProperty](ITSDataProperty.md) |
 
 ## Used in classes
 
@@ -10,4 +30,9 @@ A human-readable name for the code list.
 |-------|
 | [OfficialThing](../classes/OfficialThing.md) |
 
-**IRI**: `https://w3id.org/itsdata/core/v1/hasName`
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-25 |
+

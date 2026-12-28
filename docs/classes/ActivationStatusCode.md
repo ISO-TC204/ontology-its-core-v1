@@ -6,6 +6,8 @@ A code indicating the activation status of an object
 
 EXAMPLE: active, beingSetUp, beingShutDown, inactive, scheduled
 
+**IRI**: `https://w3id.org/itsdata/core/v1/ActivationStatusCode`
+
 
 ## Diagram
 
@@ -80,4 +82,10 @@ EXAMPLE: active, beingSetUp, beingShutDown, inactive, scheduled
 |----------|------------|
 | subClassOf | [ITSThing](ITSThing.md) |
 | subClassOf | [Code](Code.md) |
+
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-10 |
 

@@ -4,10 +4,29 @@
 
 The lexical value of a code.
 
-## Used in classes
+**IRI**: `https://w3id.org/itsdata/core/v1/codeValue`
+
+## Domain includes
 
 | Class |
 |-------|
 | [Code](../classes/Code.md) |
 
-**IRI**: `https://w3id.org/itsdata/core/v1/codeValue`
+## Range includes
+
+| Class |
+|-------|
+| [xsd:string](https://w3id.org/citydata/imported/xsd/string) |
+
+## Superordinate property
+
+| Property |
+|-------|
+| [ITSDataProperty](ITSDataProperty.md) |
+
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-21 |
+

@@ -2,7 +2,27 @@
 
 # lastModified
 
-Date the code list was last modified.
+Date the object was last modified.
+
+**IRI**: `https://w3id.org/itsdata/core/v1/lastModified`
+
+## Domain includes
+
+| Class |
+|-------|
+| [VersionedThing](../classes/VersionedThing.md) |
+
+## Range includes
+
+| Class |
+|-------|
+| [xsd:date](https://w3id.org/citydata/imported/xsd/date) |
+
+## Superordinate property
+
+| Property |
+|-------|
+| [ITSDataProperty](ITSDataProperty.md) |
 
 ## Used in classes
 
@@ -10,4 +30,9 @@ Date the code list was last modified.
 |-------|
 | [VersionedThing](../classes/VersionedThing.md) |
 
-**IRI**: `https://w3id.org/itsdata/core/v1/lastModified`
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-29 |
+

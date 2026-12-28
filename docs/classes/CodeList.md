@@ -4,6 +4,8 @@
 
 A curated set of codes (a code list), maintained and versioned by some entity.
 
+**IRI**: `https://w3id.org/itsdata/core/v1/CodeList`
+
 
 ## Diagram
 
@@ -121,4 +123,10 @@ A curated set of codes (a code list), maintained and versioned by some entity.
 | [cdm1:hasComponent](https://w3id.org/citydata/part1/v1/hasComponent) | min 1 [Code](https://w3id.org/itsdata/core/v1/Code) |
 | subClassOf | [OfficialThing](OfficialThing.md) |
 | subClassOf | [VersionedThing](VersionedThing.md) |
+
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-6 |
 

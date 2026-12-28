@@ -4,10 +4,35 @@
 
 The Agent that entered the OfficialThing.
 
+**IRI**: `https://w3id.org/itsdata/core/v1/enteredBy`
+
+## Domain includes
+
+| Class |
+|-------|
+| [OfficialThing](../classes/OfficialThing.md) |
+
+## Range includes
+
+| Class |
+|-------|
+| [cdm1:Agent](https://w3id.org/citydata/part1/v1/Agent) |
+
+## Superordinate property
+
+| Property |
+|-------|
+| [ITSObjectProperty](ITSObjectProperty.md) |
+
 ## Used in classes
 
 | Class |
 |-------|
 | [OfficialThing](../classes/OfficialThing.md) |
 
-**IRI**: `https://w3id.org/itsdata/core/v1/enteredBy`
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-13 |
+

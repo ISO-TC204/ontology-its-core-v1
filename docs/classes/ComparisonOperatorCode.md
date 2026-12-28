@@ -6,6 +6,8 @@ A code representing a comparison operator.
 
 EXAMPLE: equals, not equals, greater than, less than, greater than or equal to, less than or equal to
 
+**IRI**: `https://w3id.org/itsdata/core/v1/ComparisonOperatorCode`
+
 
 ## Diagram
 
@@ -80,4 +82,10 @@ EXAMPLE: equals, not equals, greater than, less than, greater than or equal to, 
 |----------|------------|
 | subClassOf | [ITSThing](ITSThing.md) |
 | subClassOf | [Code](Code.md) |
+
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-4 |
 

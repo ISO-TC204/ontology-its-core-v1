@@ -1,0 +1,41 @@
+---
+description: Errors & Omissions (E&O) analysis rules for ITS Core / RITSO ontologies
+alwaysApply: true
+---
+
+# E&O analysis rules
+
+Use these rules whenever performing an Errors & Omissions (E&O) analysis or reviewing OWL vs SHACL alignment.
+
+## OWL vs SHACL split (ISO 704 distinguishing characteristics)
+
+- **OWL class restrictions** only encode semantically significant distinguishing characteristics — logic that would need to appear in an ISO 704 definition of the class.
+- **SHACL** carries all other cardinality/typing constraints so design can evolve without rewriting class definitions.
+- Do **not** flag SHACL-only requirements (e.g. OfficialThing `issuedOn`, `cdm1:hasIdentifier`, VersionedThing `managedBy`, METR `cyberLocation`) as omissions relative to OWL when those properties are not definitional for the class.
+- Do flag cases where OWL restricts something that is **not** a distinguishing characteristic (candidate to move to SHACL), or where a distinguishing characteristic is missing from OWL but present only in prose/SHACL.
+
+## ReqView IDs and concept names
+
+- ReqView IDs (`its-core-N`, `its-metr-N`, etc.) are **permanent** per concept.
+- Gaps in the numeric sequence are expected: they mark concepts that were deleted or retired.
+- Do **not** report ID gaps as errors or suggest renumbering / reusing skipped IDs.
+- When a concept is deleted, remove its definition from the ontology pattern/SHACL modules, but leave that ID unused forever.
+- The association between an ontology concept and its ReqView ID is the **subject local name** in `*ReqView.ttl` (paired with `its-core:reqviewId`). The ID stays fixed; the subject name must track the ontology.
+- When a concept is **renamed** in Pattern/SHACL, E&O **must** check that `*ReqView.ttl` was updated to the same local name while **keeping the same** `its-core:reqviewId`. Flag Pattern↔ReqView name drift as a finding.
+- `docs/traceability/*.csv` remains ttl2md/ont2md output. Do not hand-edit CSV; do not treat CSV regeneration as the primary ReqView rename fix. See `reqview-csv-external.mdc`.
+
+## Standard E&O checklist (still report)
+
+- Missing class/property definitions referenced by OWL, SHACL, or imports
+- ObjectProperty vs DatatypeProperty / `sh:class` vs `sh:datatype` typing bugs
+- Invalid OWL constructs (e.g. `owl:datatype` instead of `owl:onDataRange`)
+- Missing `owl:imports` for namespaces whose terms are referenced
+- VERSION / `owl:versionInfo` / versionIRI / catalog drift
+- Public IRI resolution issues that break Protégé/import (with evidence of actual rewrite targets)
+- Copy-paste wrong definitions; orphan mkdocs nav entries
+- Pattern↔ReqView subject-name mismatches after renames (same ID, wrong/outdated local name)
+
+## Out of scope for agent fixes
+
+- Inventing new ReqView IDs, renumbering, or changing `its-core:reqviewId` values
+- Hand-editing traceability CSVs (including syncing CSV to ReqView)

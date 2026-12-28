@@ -6,6 +6,8 @@ A code representing orientation of a line or movement.
 
 EXAMPLE: north, inbound, positive, clockwise
 
+**IRI**: `https://w3id.org/itsdata/core/v1/DirectionCode`
+
 
 ## Diagram
 
@@ -80,4 +82,10 @@ EXAMPLE: north, inbound, positive, clockwise
 |----------|------------|
 | subClassOf | [Direction](Direction.md) |
 | subClassOf | [Code](Code.md) |
+
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-11 |
 

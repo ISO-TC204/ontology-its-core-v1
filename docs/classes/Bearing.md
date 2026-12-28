@@ -6,6 +6,8 @@ The orientation of a line or movement, measured from north (0°) clockwise.
 
 EXAMPLE: 0°, 90°, 180°, 270°, 360°
 
+**IRI**: `https://w3id.org/itsdata/core/v1/Bearing`
+
 
 ## Diagram
 
@@ -80,4 +82,10 @@ EXAMPLE: 0°, 90°, 180°, 270°, 360°
 |----------|------------|
 | subClassOf | [Direction](Direction.md) |
 | subClassOf | [Angle](Angle.md) |
+
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-9 |
 

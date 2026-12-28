@@ -1,0 +1,160 @@
+# =====================================================
+# ReqView Annotations
+# =====================================================
+
+@prefix : <https://w3id.org/itsdata/core/v1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix its-core: <https://w3id.org/itsdata/core/v1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+		
+:ReqView a owl:Ontology;
+    # Ontology metadata
+    dcterms:title                  "ReqView annotations for the ITS Core Concepts ontology.";
+    skos:definition                "This ontology defines the identifiers used by ReqView to manage traceability and use of ontology concepts within ITS.";
+    dcterms:license                "http://creativecommons.org/licenses/by/4.0/";
+    dcterms:modified               "2026-11-23T20:16:08"^^xsd:dateTime .
+
+
+# OfficialThing
+:OfficialThing a owl:Class ;
+    its-core:reqviewId "its-core-1" .
+
+# Direction
+:Direction a owl:Class ;
+    its-core:reqviewId "its-core-2" .
+
+# VersionedThing
+:VersionedThing a owl:Class ;
+    its-core:reqviewId "its-core-3" .
+
+# ComparisonOperatorCode
+:ComparisonOperatorCode a owl:Class ;
+    its-core:reqviewId "its-core-4" .
+
+# Code
+:Code a owl:Class ;
+    its-core:reqviewId "its-core-5" .
+
+# CodeList
+:CodeList a owl:Class ;
+    its-core:reqviewId "its-core-6" .
+
+# AngleUnit
+:AngleUnit a owl:Class ;
+    its-core:reqviewId "its-core-7" .
+
+# Angle
+:Angle a owl:Class ;
+    its-core:reqviewId "its-core-8" .
+
+# Bearing
+:Bearing a owl:Class ;
+    its-core:reqviewId "its-core-9" .
+
+# ActivationStatusCode
+:ActivationStatusCode a owl:Class ;
+    its-core:reqviewId "its-core-10" .
+
+# DirectionCode
+:DirectionCode a owl:Class ;
+    its-core:reqviewId "its-core-11" .
+
+# ITSObjectProperty
+:ITSObjectProperty a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-12" .
+
+# enteredBy
+:enteredBy a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-13" .
+
+# fromCodeList
+:fromCodeList a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-14" .
+
+# hasActivationStatus
+:hasActivationStatus a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-15" .
+
+# hasJurisdiction
+:hasJurisdiction a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-16" .
+
+# hasRegisteredCode
+:hasRegisteredCode a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-17" .
+
+# issuingAuthority
+:issuingAuthority a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-18" .
+
+# managedBy
+:managedBy a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-19" .
+
+# ITSDataProperty
+:ITSDataProperty a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-20" .
+
+# codeValue
+:codeValue a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-21" .
+
+# enteredOn
+:enteredOn a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-22" .
+
+# hasImage
+:hasImage a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-23" .
+
+
+# hasName
+:hasName a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-25" .
+
+# hasUrl
+:hasUrl a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-26" .
+
+# hasVersion
+:hasVersion a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-27" .
+
+# issuedOn
+:issuedOn a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-28" .
+
+# lastModified
+:lastModified a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-29" .
+
+# OWLSpecification
+:OWLSpecification a owl:Class ;
+    its-core:reqviewId "its-core-30" .
+
+# hasOWLSpecification
+:hasOWLSpecification a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-31" .
+
+# hasIRI
+:hasIRI a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-32" .
+
+# isComplete
+:isComplete a owl:DatatypeProperty ;
+    its-core:reqviewId "its-core-33" .
+
+# LevelOfTrustCode
+:LevelOfTrustCode a owl:Class ;
+    its-core:reqviewId "its-core-35" .
+
+# TrustedThing
+:TrustedThing a owl:Class ;
+    its-core:reqviewId "its-core-36" .
+
+# levelOfTrust
+:levelOfTrust a owl:ObjectProperty ;
+    its-core:reqviewId "its-core-37" .
+
