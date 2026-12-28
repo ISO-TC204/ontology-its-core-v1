@@ -4,6 +4,8 @@
 
 An identifiable version of a managed object.
 
+**IRI**: `https://w3id.org/itsdata/core/v1/VersionedThing`
+
 
 ## Diagram
 
@@ -105,7 +107,7 @@ An identifiable version of a managed object.
 
 | Property | Constraint |
 |----------|------------|
-| [cdm1:hasVersion](https://w3id.org/citydata/part1/v1/hasVersion) | exactly 1 |
+| [hasVersion](../properties/hasVersion.md) | exactly 1 |
 | [hasVersion](../properties/hasVersion.md) | exactly 1 xsd:string |
 | [lastModified](../properties/lastModified.md) | max 1 xsd:date |
 | [managedBy](../properties/managedBy.md) | exactly 1 [cdm2:Organization](https://w3id.org/citydata/part2/v1/Organization) |
@@ -116,5 +118,6 @@ An identifiable version of a managed object.
 
 | Property | Value |
 |----------|-------|
+| ReqView ID | its-core-3 |
 | [dash:abstract](https://w3id.org/citydata/imported/dash/abstract) | true |
 

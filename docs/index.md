@@ -25,7 +25,10 @@ This ontology imports the following files:
 - [Direction](classes/Direction.md)
 - [Direction Code](classes/DirectionCode.md)
 - [Its Thing](classes/ITSThing.md)
+- [Level Of Trust Code](classes/LevelOfTrustCode.md)
 - [Official Thing](classes/OfficialThing.md)
+- [Owl Specification](classes/OWLSpecification.md)
+- [Trusted Thing](classes/TrustedThing.md)
 - [Versioned Thing](classes/VersionedThing.md)
 
 ### Properties
@@ -36,17 +39,20 @@ This ontology imports the following files:
 - [fromCodeList](properties/fromCodeList.md)
 - [hasActivationStatus](properties/hasActivationStatus.md)
 - [hasImage](properties/hasImage.md)
+- [hasIRI](properties/hasIRI.md)
 - [hasJurisdiction](properties/hasJurisdiction.md)
-- [hasMaintainer](properties/hasMaintainer.md)
 - [hasName](properties/hasName.md)
+- [hasOWLSpecification](properties/hasOWLSpecification.md)
 - [hasRegisteredCode](properties/hasRegisteredCode.md)
 - [hasUrl](properties/hasUrl.md)
 - [hasVersion](properties/hasVersion.md)
+- [isComplete](properties/isComplete.md)
 - [issuedOn](properties/issuedOn.md)
 - [issuingAuthority](properties/issuingAuthority.md)
 - [ITSDataProperty](properties/ITSDataProperty.md)
 - [ITSObjectProperty](properties/ITSObjectProperty.md)
 - [lastModified](properties/lastModified.md)
+- [levelOfTrust](properties/levelOfTrust.md)
 - [managedBy](properties/managedBy.md)
 
 

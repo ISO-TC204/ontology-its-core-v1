@@ -1,0 +1,19 @@
+// Diagram for OWLSpecification
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=11]
+	{
+		rank=source
+		ITSThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">ITSThing</TD></TR></TABLE>> URL="../ITSThing" margin=0]
+	}
+	OWLSpecification [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">OWLSpecification</TD></TR><TR><TD ALIGN="LEFT">hasIRI : xsd:anyURI [1]</TD></TR><TR><TD ALIGN="LEFT">isComplete : xsd:boolean [1]</TD></TR></TABLE>> URL="../OWLSpecification" margin=0]
+	{
+		rank=max
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+	}
+	OWLSpecification -> ITSThing [arrowhead=onormal style=solid]
+}

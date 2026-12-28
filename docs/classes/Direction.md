@@ -4,6 +4,8 @@
 
 The orientation of a line or movement.
 
+**IRI**: `https://w3id.org/itsdata/core/v1/Direction`
+
 
 ## Diagram
 
@@ -68,4 +70,10 @@ The orientation of a line or movement.
 | Property | Constraint |
 |----------|------------|
 | subClassOf | [ITSThing](ITSThing.md) |
+
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-2 |
 

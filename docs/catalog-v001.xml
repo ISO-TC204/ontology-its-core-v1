@@ -1,7 +1,41 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-    <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public" xml:base="">
-        <uri id="Automatically generated entry, Timestamp=1773842167178" name="https://w3id.org/itsdata/core/v1/" uri="core.owl"/>
+    <group id="ITS Core local import resolution" prefer="public" xml:base="">
+        <!-- Main ontology (OntologyIRI + VersionIRI document locations) -->
+        <uri name="https://w3id.org/itsdata/core/v1/" uri="its-core.ttl"/>
+        <uri name="https://w3id.org/itsdata/core/v1" uri="its-core.ttl"/>
+        <uri name="https://w3id.org/itsdata/core/v1/0.0.3-alpha.4" uri="its-core.ttl"/>
+        <uri name="https://w3id.org/itsdata/core/v1/0.0.3-alpha.5" uri="its-core.ttl"/>
+
+        <!-- Direct imports from its-core.ttl -->
+        <!-- NOTE: Public w3id treats ReqView like a class name (leading capital) and
+             redirects RDF Accept to its-core.ttl, not CoreReqView.ttl. Local catalog
+             overrides that; without it Protégé loads the master ontology twice. -->
+        <uri name="https://w3id.org/itsdata/core/v1/ReqView" uri="CoreReqView.ttl"/>
+        <uri name="https://w3id.org/itsdata/core/v1/CoreSHACL" uri="CoreSHACL.ttl"/>
+
+        <!-- CityData Part 2 (and the cascade CityPattern pulls in) -->
+        <uri name="https://w3id.org/citydata/part2/v1/CityPattern" uri="../../ontology-cdm-p2/docs/CityPattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part2/v1/" uri="../../ontology-cdm-p2/docs/5087-2.ttl"/>
+        <uri name="https://w3id.org/citydata/part2/v1/LandUsePattern" uri="../../ontology-cdm-p2/docs/LandUsePattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part2/v1/CodePattern" uri="../../ontology-cdm-p2/docs/CodePattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part2/v1/CorePattern" uri="../../ontology-cdm-p2/docs/CorePattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part2/v1/OrganizationPattern" uri="../../ontology-cdm-p2/docs/OrganizationPattern.ttl"/>
+
+        <!-- CityData Part 1 (pulled by Part 2) -->
+        <uri name="https://w3id.org/citydata/part1/v1/" uri="../../ontology-cdm-p1/docs/5087-1.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/CorePattern" uri="../../ontology-cdm-p1/docs/CorePattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/AgentPattern" uri="../../ontology-cdm-p1/docs/AgentPattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/OrganizationStructurePattern" uri="../../ontology-cdm-p1/docs/OrganizationStructurePattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/GenericPropertiesPattern" uri="../../ontology-cdm-p1/docs/GenericPropertiesPattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/ResourcePattern" uri="../../ontology-cdm-p1/docs/ResourcePattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/ActivityPattern" uri="../../ontology-cdm-p1/docs/ActivityPattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/ChangePattern" uri="../../ontology-cdm-p1/docs/ChangePattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/SpatialLocPattern" uri="../../ontology-cdm-p1/docs/SpatialLocPattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/MereologyPattern" uri="../../ontology-cdm-p1/docs/MereologyPattern.ttl"/>
+        <uri name="https://w3id.org/citydata/part1/v1/CityUnitsPattern" uri="../../ontology-cdm-p1/docs/CityUnitsPattern.ttl"/>
+
+        <uri name="https://w3id.org/citydata/21972/v1/" uri="../../ontology-i72-v1/docs/i72.ttl"/>
         <uri name="http://www.opengis.net/ont/geosparql#" uri="../../ontology-import-geo/docs/geo.ttl"/>
     </group>
 </catalog>

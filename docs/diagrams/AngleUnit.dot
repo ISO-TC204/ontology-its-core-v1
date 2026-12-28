@@ -18,6 +18,4 @@ digraph {
 	}
 	AngleUnit -> i72_Unit_of_measure [arrowhead=onormal style=solid]
 	AngleUnit -> ITSThing [arrowhead=onormal style=solid]
-	AngleUnit [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">AngleUnit</TD></TR></TABLE>> URL="../AngleUnit" margin=0]
-	AngleUnit -> AngleUnit [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">i72:hasUnit</TD></TR><TR><TD ALIGN="CENTER">1</TD></TR></TABLE>> arrowhead=normal style=solid]
 }

@@ -2,7 +2,27 @@
 
 # managedBy
 
-Associates a code list with a registered member code.
+The organization that manages the VersionedThing.
+
+**IRI**: `https://w3id.org/itsdata/core/v1/managedBy`
+
+## Domain includes
+
+| Class |
+|-------|
+| [VersionedThing](../classes/VersionedThing.md) |
+
+## Range includes
+
+| Class |
+|-------|
+| [cdm2:Organization](https://w3id.org/citydata/part2/v1/Organization) |
+
+## Superordinate property
+
+| Property |
+|-------|
+| [ITSObjectProperty](ITSObjectProperty.md) |
 
 ## Used in classes
 
@@ -10,4 +30,9 @@ Associates a code list with a registered member code.
 |-------|
 | [VersionedThing](../classes/VersionedThing.md) |
 
-**IRI**: `https://w3id.org/itsdata/core/v1/managedBy`
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-core-19 |
+

@@ -9,7 +9,6 @@ PREFIX xsd:         <http://www.w3.org/2001/XMLSchema#>
 PREFIX i72:         <https://w3id.org/citydata/21972/v1/>
 PREFIX cdm1:        <https://w3id.org/citydata/part1/v1/>
 PREFIX cdm2:        <https://w3id.org/citydata/part2/v1/>
-PREFIX vann:        <http://purl.org/vocab/vann/>
 
 # =============================================
 # Reusable SHACL Shapes Library (Core)
@@ -20,17 +19,12 @@ PREFIX vann:        <http://purl.org/vocab/vann/>
     dcterms:title                  "ITS Core SHACL Library"@en;
     skos:definition                "Reusable SHACL shapes shared across ITS ontology topic areas."@en;
     dcterms:license                "http://creativecommons.org/licenses/by/4.0/";
-    :draft                 "true";
-    vann:preferredNamespaceUri     "https://w3id.org/itsdata/core/v1/";
-    vann:preferredNamespacePrefix  "its-core";
+    :draft                         "true";
     
     #Provenance metadata
     dcterms:creator                "Kenneth Vaughn";
     dcterms:created                "Draft";
-    dcterms:modified               "2026-07-27"^^xsd:date ;
-    owl:versionInfo                "0.0.3-alpha.4" ;
-    owl:versionIRI                 <https://w3id.org/itsdata/core/v1/0.0.3-alpha.4> ;
-    owl:priorVersion               <https://w3id.org/itsdata/core/v1/0.0.3-alpha.3> .
+    dcterms:modified               "2026-11-20"^^xsd:date .
 
 # ================================================
 #                 Reusable Shapes
@@ -98,20 +92,12 @@ PREFIX vann:        <http://purl.org/vocab/vann/>
 :AngleShape a sh:NodeShape ;
     sh:targetClass :Angle ;
     sh:property [
-        sh:path i72:hasValue ;
+        sh:path i72:value ;
         sh:node :ExactlyOneShape ;
-        sh:datatype xsd:decimal ;
+        sh:class i72:Measure ;
     ] ;
-     sh:property [
-        sh:path i72:hasUnit ;
-        sh:node :ExactlyOneShape ;
-        sh:class :AngleUnit ;
-    ] .
-
-:AngleUnitShape a sh:NodeShape ;
-    sh:targetClass :AngleUnit ;
     sh:property [
-        sh:path i72:hasUnit ;
+        sh:path ( i72:value i72:unit_of_measure ) ;
         sh:node :ExactlyOneShape ;
         sh:class :AngleUnit ;
     ] .
@@ -120,9 +106,9 @@ PREFIX vann:        <http://purl.org/vocab/vann/>
     a sh:NodeShape ;
     sh:targetClass :Code ;
     sh:property [
-        sh:path :codeValue ;
-        sh:node :ExactlyOneShape ;
-        sh:datatype xsd:string ;
+        sh:path :hasOWLSpecification ;
+        sh:node :MaxOneShape ;
+        sh:class :OWLSpecification ;
     ] ;
     sh:property [
         sh:path :fromCodeList ;
@@ -149,12 +135,12 @@ PREFIX vann:        <http://purl.org/vocab/vann/>
     sh:property [
         sh:path :issuedOn ;
         sh:node :ExactlyOneShape ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:date ;
     ] ;
     sh:property [
         sh:path :enteredBy ;
-        sh:node :ExactlyOneShape ;
-        sh:datatype xsd:dateTime ;
+        sh:node :UnlimitedShape ;
+        sh:class cdm1:Agent ;
     ] ;
     sh:property [
         sh:path :enteredOn ;
@@ -165,6 +151,32 @@ PREFIX vann:        <http://purl.org/vocab/vann/>
         sh:path :hasName ;
         sh:node :UnlimitedShape ;
         sh:datatype rdf:langString ;
+    ] ;
+    sh:property [
+        sh:path cdm1:hasIdentifier ;
+        sh:node :ExactlyOneShape ;
+        sh:datatype xsd:string ;
+    ] .
+
+:OWLSpecificationShape a sh:NodeShape ;
+    sh:targetClass :OWLSpecification ;
+    sh:property [
+        sh:path :hasIRI ;
+        sh:node :ExactlyOneShape ;
+        sh:datatype xsd:anyURI ;
+    ] ;
+    sh:property [
+        sh:path :isComplete ;
+        sh:node :ExactlyOneShape ;
+        sh:datatype xsd:boolean ;
+    ] .
+
+:TrustedThingShape a sh:NodeShape ;
+    sh:targetClass :TrustedThing ;
+    sh:property [
+        sh:path :levelOfTrust ;
+        sh:node :ExactlyOneShape ;
+        sh:class :LevelOfTrustCode ;
     ] .
 
 :VersionedThingShape a sh:NodeShape ;

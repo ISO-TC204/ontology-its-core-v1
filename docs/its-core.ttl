@@ -20,18 +20,21 @@ PREFIX schema: <https://schema.org/>
     vann:preferredNamespaceUri     "https://w3id.org/itsdata/core/v1/";
     vann:preferredNamespacePrefix  "its-core";
     dcterms:license                "http://creativecommons.org/licenses/by/4.0/";
-    :draft                 "true";
+    :draft                         "true";
+    skos:note """Generative AI assisted in the preparation of this document. The content was primarily directed and authored by human contributors. Generative AI assisted in the review, editing, formatting, infrastructure, and to ensure the accuracy, consistency, and suitability of the content. The content is approved by humans through the corresponding processes. AI tools were not used to make normative decisions or to generate content without human oversight and review."""@en ;
     
     #Provenance metadata
     dcterms:creator                "Kenneth Vaughn";
     dcterms:created                "Draft";
-    dcterms:modified               "2026-07-27"^^xsd:date ;
-    owl:versionInfo                "0.0.3-alpha.4" ;
-    owl:versionIRI                 <https://w3id.org/itsdata/core/v1/0.0.3-alpha.4> ;
-    owl:priorVersion               <https://w3id.org/itsdata/core/v1/0.0.3-alpha.3> ;
+    dcterms:modified               "2026-12-03"^^xsd:date ;
+    owl:versionInfo                "0.0.3-alpha.5" ;
+    owl:versionIRI                 <https://w3id.org/itsdata/core/v1/0.0.3-alpha.5> ;
+    owl:priorVersion               <https://w3id.org/itsdata/core/v1/0.0.3-alpha.4> ;
     
     # Imports
     owl:imports                    cdm2:CityPattern .
+    # ReqView annotations live in CoreReqView.ttl (sidecar for ont2md / ReqView sync;
+    # not imported — same pattern as other ITS topic repos).
     # which includes the following cascade of imports:
     #     LandUsePattern
     #         CodePattern
@@ -53,6 +56,10 @@ PREFIX schema: <https://schema.org/>
 # ================================================
 #                Annotation Properties
 # ================================================
+
+:draft a owl:AnnotationProperty;
+    rdfs:label "draft" ;
+    rdfs:comment "Boolean flag indicating that the ontology (or ontology module) is still a draft and not yet a stable release." .
 
 :reqviewId a owl:AnnotationProperty;
     rdfs:label "reqviewId" ;
@@ -90,6 +97,13 @@ PREFIX schema: <https://schema.org/>
     skos:definition     "The jurisdiction associated with the object.";
     schema:rangeIncludes          cdm2:JurisdictionalArea .
 
+:hasOWLSpecification a owl:ObjectProperty;
+    rdfs:subPropertyOf  :ITSObjectProperty;
+    schema:domainIncludes :Code ;
+    schema:rangeIncludes :OWLSpecification ;
+    skos:definition "Points to the OWLSpecification that formally defines the meaning of this Code."@en ;
+    skos:example     "For a national definition of a moped: https://w3id.org/nationalGovt/transportDivision/regulations/terms/Moped"@en .
+
 :hasRegisteredCode
     a owl:ObjectProperty ;
     rdfs:subPropertyOf  :ITSObjectProperty;
@@ -107,12 +121,20 @@ PREFIX schema: <https://schema.org/>
     skos:editorsNote "Changed from a simple string to a pointer to an Agent (i.e., a person, organization, software agent, or group)."@en ;
     skos:editorsNote "Moved from TRO to the more abstract OfficialThing as it can apply to code lists, definitions of defined areas, etc."@en .
 
+:levelOfTrust
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf  :ITSObjectProperty ;
+    schema:domainIncludes :TrustedThing ;
+    schema:rangeIncludes :LevelOfTrustCode ;
+    skos:definition "The level of trust associated with the TrustedThing."@en ;
+    skos:example "high, medium, low"@en .
+
 :managedBy
     a owl:ObjectProperty ;
     rdfs:subPropertyOf  :ITSObjectProperty;
-    schema:domainIncludes :CodeList ;
+    schema:domainIncludes :VersionedThing ;
     schema:rangeIncludes cdm2:Organization ;
-    skos:definition "Associates a code list with a registered member code."@en .
+    skos:definition "The organization that manages the VersionedThing."@en .
 
 # ================================================
 #                Datatype Properties
@@ -139,17 +161,24 @@ PREFIX schema: <https://schema.org/>
     rdfs:subPropertyOf  :ITSDataProperty;
     schema:rangeIncludes          xsd:base64Binary .
 
-:hasMaintainer a owl:DatatypeProperty ;
+:hasIRI a owl:DatatypeProperty ;
     rdfs:subPropertyOf  :ITSDataProperty;
-    schema:domainIncludes :CodeList ;
-    schema:rangeIncludes xsd:string ;
-    skos:definition "The maintainer of the code list (free-text identifier; can be replaced with a richer organization model later)."@en .
+    schema:domainIncludes :OWLSpecification ;
+    schema:rangeIncludes xsd:anyURI ;
+    skos:definition "The IRI of the OWLSpecification containing both the natural language definition (skos:definition) and the semantic OWL definition."@en ;
+    skos:example     "https://w3id.org/nationalGovt/transportDivision/regulations/terms/Moped"@en .
+
+:isComplete a owl:DatatypeProperty ;
+    rdfs:subPropertyOf  :ITSDataProperty;
+    schema:domainIncludes :OWLSpecification ;
+    schema:rangeIncludes xsd:boolean ;
+    skos:definition "A boolean value indicating whether the OWLSpecification fully defines the concept using semantic OWL syntax (true) or if there are textual semantics that are not fully captured in the OWL syntax (false)."@en .
 
 :hasName a owl:DatatypeProperty ;
     rdfs:subPropertyOf  :ITSDataProperty;
-    schema:domainIncludes :CodeList ;
+    schema:domainIncludes :OfficialThing ;
     schema:rangeIncludes rdf:langString ;
-    skos:definition "A human-readable name for the code list."@en .
+    skos:definition "A human-readable name for the OfficialThing."@en .
 
 :hasUrl a owl:DatatypeProperty;
     skos:definition     "The URL associated with the object.";
@@ -158,6 +187,8 @@ PREFIX schema: <https://schema.org/>
 
 :hasVersion a owl:DatatypeProperty;
     rdfs:subPropertyOf  :ITSDataProperty;
+    schema:domainIncludes :VersionedThing ;
+    schema:rangeIncludes xsd:string ;
     skos:definition     "The version of the object." .
 
 :issuedOn a owl:DatatypeProperty ;
@@ -169,9 +200,9 @@ PREFIX schema: <https://schema.org/>
 
 :lastModified a owl:DatatypeProperty ;
     rdfs:subPropertyOf  :ITSDataProperty;
-    schema:domainIncludes :CodeList ;
+    schema:domainIncludes :VersionedThing ;
     schema:rangeIncludes xsd:date ;
-    skos:definition "Date the code list was last modified."@en .
+    skos:definition "Date the object was last modified."@en .
 
 # ================================================
 #                 Classes
@@ -191,16 +222,21 @@ PREFIX schema: <https://schema.org/>
     rdfs:subClassOf :ITSThing ;
     rdfs:subClassOf i72:Quantity ;
     rdfs:subClassOf [
-        owl:allValuesFrom [
-            owl:intersectionOf ( i72:Measure [
-                owl:allValuesFrom :AngleUnit ;
-                owl:onProperty    i72:unit_of_measure ;
-                rdf:type          owl:Restriction ;
-            ] ) ;
-            rdf:type           owl:Class ;
+        rdf:type                    owl:Restriction ;
+        owl:onProperty              i72:value ;
+        owl:qualifiedCardinality    "1"^^xsd:nonNegativeInteger ;
+        owl:class [
+            rdf:type owl:Class ;
+            owl:intersectionOf (
+                i72:Measure
+                [
+                    rdf:type                    owl:Restriction ;
+                    owl:onProperty              i72:unit_of_measure ;
+                    owl:qualifiedCardinality    "1"^^xsd:nonNegativeInteger ;
+                    owl:class                   :AngleUnit ;
+                ]
+            ) ;
         ] ;
-        owl:onProperty    i72:value ;
-        rdf:type          owl:Restriction ;
     ] ;
     skos:definition "An angle defined by two lines."@en .
 
@@ -233,8 +269,7 @@ PREFIX schema: <https://schema.org/>
         owl:onProperty              cdm1:hasComponent ;
         owl:minQualifiedCardinality    "1"^^xsd:nonNegativeInteger ;
         owl:class                   :Code ;
-    ] ;
-    skos:definition "A curated set of codes (a code list), maintained and versioned by some entity."@en .
+    ] .
 
 :ComparisonOperatorCode
     rdf:type        owl:Class ;
@@ -255,17 +290,52 @@ PREFIX schema: <https://schema.org/>
     skos:definition "A code representing orientation of a line or movement."@en ;
     skos:example     "north, inbound, positive, clockwise"@en .
 
+:LevelOfTrustCode
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :ITSThing ;
+    rdfs:subClassOf :Code ;
+    skos:definition "A code representing the level of trust in an object."@en ;
+    skos:example     "high, medium, low"@en .
+
 :OfficialThing
     rdf:type        owl:Class ;
     rdfs:subClassOf :ITSThing ;
     dash:abstract "true" ;
     rdfs:subClassOf [   
         rdf:type                    owl:Restriction ;
-        owl:onProperty              cdm1:issuingAuthority ;
+        owl:onProperty              :issuingAuthority ;
         owl:qualifiedCardinality    "1"^^xsd:nonNegativeInteger ;
         owl:class                   cdm1:Agent ;
     ] ;
     skos:definition "An item that is officially issued by an Agent."@en .
+
+:OWLSpecification
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :ITSThing ;
+    skos:definition "A specification of a concept using the Web Ontology Language (OWL) along with associated metadata. The specification should include both the natural language definition and the semantic OWL definition."@en ;
+    rdfs:subClassOf [
+        rdf:type                    owl:Restriction ;
+        owl:onProperty              :hasIRI ;
+        owl:onDataRange             xsd:anyURI ;
+        owl:qualifiedCardinality    "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [
+        rdf:type                    owl:Restriction ;
+        owl:onProperty              :isComplete ;
+        owl:onDataRange             xsd:boolean ;
+        owl:qualifiedCardinality    "1"^^xsd:nonNegativeInteger
+    ] .
+
+:TrustedThing
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :ITSThing ;
+    rdfs:subClassOf [
+        rdf:type                    owl:Restriction ;
+        owl:onProperty              :levelOfTrust ;
+        owl:qualifiedCardinality    "1"^^xsd:nonNegativeInteger ;
+        owl:class                   :LevelOfTrustCode 
+    ] ;
+    skos:definition "A thing that is trusted based on a level of trust code."@en .
 
 :VersionedThing
     rdf:type        owl:Class ;
@@ -274,8 +344,8 @@ PREFIX schema: <https://schema.org/>
     rdfs:subClassOf cdm1:Manifestation ;
     rdfs:subClassOf [
         rdf:type                    owl:Restriction ;
-        owl:onProperty              cdm1:hasVersion ;
-        owl:datatype                xsd:string ;
+        owl:onProperty              :hasVersion ;
+        owl:onDataRange             xsd:string ;
         owl:qualifiedCardinality    "1"^^xsd:nonNegativeInteger
     ] ;
     skos:definition "An identifiable version of a managed object."@en .
