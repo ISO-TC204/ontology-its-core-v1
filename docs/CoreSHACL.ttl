@@ -24,7 +24,7 @@ PREFIX cdm2:        <https://w3id.org/citydata/part2/v1/>
     #Provenance metadata
     dcterms:creator                "Kenneth Vaughn";
     dcterms:created                "Draft";
-    dcterms:modified               "2026-11-20"^^xsd:date .
+    dcterms:modified               "2026-12-28"^^xsd:date .
 
 # ================================================
 #                 Reusable Shapes
