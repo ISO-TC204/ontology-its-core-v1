@@ -328,9 +328,19 @@ def _field_terminator_after(text: str, field: str) -> str:
     return m.group(1) if m else ";"
 
 
+def _has_ttl_field(text: str, field: str) -> bool:
+    return bool(re.search(rf"^\s*{re.escape(field)}\s+", text, flags=re.MULTILINE))
+
+
 def _replace_ttl_metadata(
     text: str, *, modified: str, version: str, prior: Optional[str]
 ) -> str:
+    """Stamp TTL metadata.
+
+    Main ontology files (those that already declare owl:versionInfo) get
+    versionInfo / versionIRI / priorVersion / modified. Component files such as
+    CoreSHACL.ttl only get dcterms:modified updated — they are not version IRIs.
+    """
     ver = normalize_semver(version)
     iri = version_iri(ver)
 
@@ -343,7 +353,14 @@ def _replace_ttl_metadata(
             raise ValueError(f"Expected one match for field {field}")
         return new_body
 
+    if not _has_ttl_field(text, "dcterms:modified"):
+        raise ValueError("Expected one match for field dcterms:modified")
     text = sub_field("dcterms:modified", f'"{modified}"^^xsd:date', text)
+
+    # Component modules (SHACL, ReqView, patterns without SemVer): modified only.
+    if not _has_ttl_field(text, "owl:versionInfo"):
+        return text
+
     text = sub_field("owl:versionInfo", f'"{ver}"', text)
     text = sub_field("owl:versionIRI", f"<{iri}>", text)
 
@@ -397,6 +414,7 @@ def stamp_ttl(
         if not path.is_file():
             continue
         original = path.read_text(encoding="utf-8")
+        is_main = _has_ttl_field(original, "owl:versionInfo")
         updated = _replace_ttl_metadata(
             original, modified=modified, version=vf.version, prior=prior
         )
@@ -407,7 +425,10 @@ def stamp_ttl(
                 label = path.relative_to(ROOT)
             except ValueError:
                 label = path
-            print(f"Stamped {label}")
+            if is_main:
+                print(f"Stamped {label}")
+            else:
+                print(f"Updated modified on component {label}")
     return changed
 
 
